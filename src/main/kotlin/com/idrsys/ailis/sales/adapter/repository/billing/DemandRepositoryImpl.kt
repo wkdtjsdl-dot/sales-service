@@ -37,15 +37,17 @@ class DemandRepositoryImpl(
         demandDataRepository.delete(demand)
     }
 
-    override suspend fun existsByCustCdAndDemandStartDtAndDemandEndDt(
+    override suspend fun existsByCustCdAndDemandStartDtAndDemandEndDtAndDemandType(
         custCd: String,
         demandStartDt: LocalDate,
-        demandEndDt: LocalDate
+        demandEndDt: LocalDate,
+        demandType: String
     ): Boolean {
-        return demandDataRepository.existsByCustCdAndDemandStartDtAndDemandEndDt(
+        return demandDataRepository.existsByCustCdAndDemandStartDtAndDemandEndDtAndDemandType(
             custCd,
             demandStartDt,
-            demandEndDt
+            demandEndDt,
+            demandType
         )
     }
 
@@ -69,8 +71,7 @@ class DemandRepositoryImpl(
             SBL_DEMAND.asterisk(),
             SCS_CUST_MST.CUST_NM,
             SCS_CUST_MST.BZOFFI_CD,
-            SCS_CUST_MST.SAP_CUST_CD,
-            SCS_CUST_MST.CRCY_CD
+            SCS_CUST_MST.SAP_CUST_CD
         )
             .from(SBL_DEMAND)
             .leftJoin(SCS_CUST_MST).on(SBL_DEMAND.CUST_CD.eq(SCS_CUST_MST.CUST_CD))

@@ -115,8 +115,7 @@ class BillingQueryService(
                 invcRecpEmailYn = custBillingInfo?.invcRecpEmailYn ?: false,
                 invcRecpEmailAddr = custBillingInfo?.invcRecpEmailAddr ?: "",
                 bzoffiCd = custBillingInfo?.bzoffiCd,
-                sapCustCd = custBillingInfo?.sapCustCd,
-                crcyCd = custBillingInfo?.crcyCd
+                sapCustCd = custBillingInfo?.sapCustCd
             ))
         }
     }
@@ -138,7 +137,9 @@ class BillingQueryService(
             startDt = searchParam.startDt,
             endDt = searchParam.endDt,
             directAcctCd = searchParam.custCd,  // custCd → directAcctCd 맵핑
-            closingCd = searchParam.closingCd
+            closingCd = searchParam.closingCd,
+            tstReqDivCd = searchParam.tstReqDivCd,
+            crcyCd = searchParam.crcyCd,
         ).toList()
 
         // Batch query custNm from scs_cust_mst
@@ -150,6 +151,7 @@ class BillingQueryService(
             emit(BillingRequestResponse(
                 tstReqDt = detail.tstReqDt,
                 tstReqNo = detail.tstReqNo.toString(),
+                tstReqDivCd = detail.tstReqDivCd ?: "",
                 custCd = detail.custCd,
                 custNm = custBillingInfo?.custNm ?: "",
                 patNm = detail.patNm,
